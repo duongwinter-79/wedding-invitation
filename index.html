@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding Invitation</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500&family=Pinyon+Script&family=Imperial+Script&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+    <!-- 1. Curtain Reveal Opening Experience -->
+    <div class="curtain-overlay">
+        <div class="curtain-panel curtain-left"></div>
+        <div class="curtain-panel curtain-right"></div>
+        <div class="curtain-content reveal">
+            <h1 class="animate-float curtain-names">
+                <span class="curtain-groom">Bá Huy</span>
+                <span class="curtain-and">&</span>
+                <span class="curtain-bride">Hồng Nhung</span>
+            </h1>
+            <div class="curtain-divider"></div>
+            <button id="openInvite" class="primary-btn open-btn animate-pulse">
+                <i class="fas fa-envelope-open-text" style="margin-right: 10px;"></i>
+                Mở Lời Mời
+            </button>
+        </div>
+    </div>
+
+    <!-- 2. Audio Player & Toggle -->
+    <audio id="bgMusic" loop>
+        <source src="https://assets.cinelove.me/mp3/4220ba09-0b2b-4495-95b4-713d034cbfef.mp3" loop preload="auto"
+            type="audio/mpeg">
+    </audio>
+
+    <button id="musicControl" class="music-btn animate-float music-control">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18V5l12-2v13"></path>
+            <circle cx="6" cy="18" r="3"></circle>
+            <circle cx="18" cy="16" r="3"></circle>
+        </svg>
+    </button>
+
+    <main class="app-wrapper">
+
+        <section id="hero" class="section hero-section">
+            <canvas id="particleCanvas"></canvas>
+            <div class="hero-overlay"></div>
+
+            <div class="container hero-content">
+                <div class="reveal fade-down delay-1">
+                    <p class="save-the-date text-glow">Save the Date</p>
+                </div>
+
+                <h1 class="couple-names reveal zoom-in delay-2 text-glow">Huy <span class="heart-icon"><svg
+                            viewBox="0 0 24 24" fill="var(--primary-color)">
+                            <path
+                                d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                        </svg></span> Nhung</h1>
+
+                <div class="reveal fade-up delay-3">
+                    <p class="wedding-date">07 . 04 . 2026</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Family Introduction Section -->
+        <section id="family-intro" class="section family-section" style="background-color: var(--white);">
+            <div class="container">
+                <div class="family-layout">
+                    <!-- Left: Decorated Vertical Header -->
+                    <div class="family-ornament reveal fade-right">
+                        <div class="ornament-text">Nhà</div>
+                        <div class="ornament-text">Có</div>
+                        <div class="ornament-text">Hỷ</div>
+                    </div>
+
+                    <!-- Middle: Family Details -->
+                    <div class="family-details-grid">
+                        <div class="family-card groom-family reveal fade-up delay-1">
+                            <h3>NHÀ TRAI</h3>
+                            <div class="family-info">
+                                <p><strong>Ông:</strong> Nguyễn Bá Mạnh</p>
+                                <p><strong>Bà:</strong> Nguyễn Thị Gái</p>
+                                <p class="family-origin">Số 33 xóm Cộng Hòa - Hữu Từ - Đại Thanh - Hà Nội</p>
+                            </div>
+                        </div>
+
+                        <div class="family-divider"></div>
+
+                        <div class="family-card bride-family reveal fade-up delay-2">
+                            <h3>NHÀ GÁI</h3>
+                            <div class="family-info">
+                                <p><strong>Ông:</strong> Phạm Bá Nghĩa</p>
+                                <p><strong>Bà:</strong> Nguyễn Thị Minh Nguyệt</p>
+                                <p class="family-origin">Đội 13 - Vĩnh Ninh - Đại Thanh - Hà Nội</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="invitation-text reveal fade-up delay-3" style="text-align: center; margin-top: 60px;">
+                    <p style="text-transform: uppercase; letter-spacing: 2px; color: var(--text-main);">Trân trọng báo
+                        tin lễ thành hôn của</p>
+                    <h2
+                        style="font-family: 'Pinyon Script', cursive; font-size: 3.5rem; color: var(--primary-color); margin: 20px 0;">
+                        Bá Huy & Hồng Nhung</h2>
+                </div>
+            </div>
+        </section>
+
+        <section id="couple" class="section couple-section">
+            <div class="container">
+                <div class="section-heading reveal fade-up">
+                    <h2>Tình yêu không phải là nhìn chằm chằm vào nhau, mà là cùng nhau nhìn về một hướng.</h2>
+                </div>
+
+                <div class="couple-wrapper">
+                    <div class="person groom reveal fade-left delay-1">
+                        <div class="person-img animate-float">
+                            <img src="assets/images/groom.jpg" alt="Chú rể">
+                        </div>
+                        <h3>Bá Huy</h3>
+                        <p>Chàng trai ôn hòa, yêu nghệ thuật và luôn dành trọn trái tim cho Hồng Nhung.</p>
+                    </div>
+
+                    <div class="couple-divider reveal zoom-in delay-2">
+                        <svg height="50" width="50" viewBox="0 0 24 24" fill="var(--primary-color)">
+                            <path
+                                d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                        </svg>
+                    </div>
+
+                    <div class="person bride reveal fade-right delay-1">
+                        <div class="person-img animate-float">
+                            <img src="assets/images/bride.jpg" alt="Cô dâu">
+                        </div>
+                        <h3>Hồng Nhung</h3>
+                        <p>Cô gái dịu dàng, thông minh và là nguồn cảm hứng lớn nhất cuộc đời Bá Huy.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="events" class="section event-section" style="background-color: var(--secondary-color);">
+            <div class="container">
+                <div class="section-heading reveal fade-up">
+                    <h2>Sự Kiện Trọng Đại</h2>
+                    <p>Chúng mình rất mong được đón tiếp bạn trong ngày vui này.</p>
+                </div>
+
+                <div class="event-grid"
+                    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+                    <div class="event-card reveal reveal-flip-in delay-1"
+                        style="background: white; padding: 40px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); text-align: center;">
+                        <h3 style="color: var(--primary-color);">Lễ Thành Hôn</h3>
+                        <p><strong>Thời gian:</strong> 09:00 - 12/06/2026</p>
+                        <p><strong>Địa điểm:</strong> Tư gia nhà trai tại Hà Nội</p>
+                        <button class="animate-wiggle"
+                            style="margin-top: 20px; padding: 10px 20px; border: 1px solid var(--primary-color); background: none; color: var(--primary-color); cursor: pointer;">Xem
+                            Bản Đồ</button>
+                    </div>
+
+                    <div class="event-card reveal reveal-flip-in delay-2"
+                        style="background: white; padding: 40px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); text-align: center;">
+                        <h3 style="color: var(--primary-color);">Tiệc Cưới</h3>
+                        <p><strong>Thời gian:</strong> 18:00 - 12/06/2026</p>
+                        <p><strong>Địa điểm:</strong> Khách sạn JW Marriott, Hà Nội</p>
+                        <button class="animate-wiggle"
+                            style="margin-top: 20px; padding: 10px 20px; border: 1px solid var(--primary-color); background: none; color: var(--primary-color); cursor: pointer;">Xem
+                            Bản Đồ</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+        <!-- 7. Calendar Section -->
+        <section id="calendar" class="section calendar-section" style="background-color: var(--secondary-color);">
+            <div class="container">
+                <div class="section-heading reveal fade-up">
+                    <h2>Save Our Date</h2>
+                    <p>Hãy cùng chúng mình đếm ngược đến ngày trọng đại nhé!</p>
+                </div>
+
+                <div class="calendar-container reveal zoom-in">
+                    <div class="calendar-header">
+                        <span>Tháng 04 - Năm 2026</span>
+                    </div>
+                    <table class="calendar-table">
+                        <thead>
+                            <tr>
+                                <th>T2</th>
+                                <th>T3</th>
+                                <th>T4</th>
+                                <th>T5</th>
+                                <th>T6</th>
+                                <th>T7</th>
+                                <th>CN</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td></td>
+                                <td></td>
+                                <td>
+                                    <div class="date-wrapper">01</div>
+                                </td>
+                                <td>
+                                    <div class="date-wrapper">02</div>
+                                </td>
+                                <td>
+                                    <div class="date-wrapper">03</div>
+                                </td>
+                                <td>
+                                    <div class="date-wrapper">04</div>
+                                </td>
+                                <td>
+                                    <div class="date-wrapper">05</div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="calendar-day marked outline">
+                                    <div class="date-wrapper">
+                                        <img class="heart-date outline"
+                                            src="https://assets.cinelove.me/assets/plugins/calen_heart_1.png"
+                                            alt="heart">
+                                        <div class="calendar-number">06</div>
+                                    </div>
+                                </td>
+                                <td class="calendar-day marked solid">
+                                    <div class="date-wrapper">
+                                        <img class="heart-date solid"
+                                            src="https://assets.cinelove.me/assets/plugins/calen_heart_1.png"
+                                            alt="heart">
+                                        <div class="calendar-number">07</div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="date-wrapper">08</div>
+                                </td>
+                                <td>
+                                    <div class="date-wrapper">09</div>
+                                </td>
+                                <td>
+                                    <div class="date-wrapper">10</div>
+                                </td>
+                                <td>
+                                    <div class="date-wrapper">11</div>
+                                </td>
+                                <td>
+                                    <div class="date-wrapper">12</div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="date-wrapper">13</div>
+                                </td>
+                                <td>
+                                    <div class="date-wrapper">14</div>
+                                </td>
+                                <td>
+                                    <div class="date-wrapper">15</div>
+                                </td>
+                                <td>
+                                    <div class="date-wrapper">16</div>
+                                </td>
+                                <td>
+                                    <div class="date-wrapper">17</div>
+                                </td>
+                                <td>
+                                    <div class="date-wrapper">18</div>
+                                </td>
+                                <td>
+                                    <div class="date-wrapper">19</div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="date-wrapper">20</div>
+                                </td>
+                                <td>
+                                    <div class="date-wrapper">21</div>
+                                </td>
+                                <td>
+                                    <div class="date-wrapper">22</div>
+                                </td>
+                                <td>
+                                    <div class="date-wrapper">23</div>
+                                </td>
+                                <td>
+                                    <div class="date-wrapper">24</div>
+                                </td>
+                                <td>
+                                    <div class="date-wrapper">25</div>
+                                </td>
+                                <td>
+                                    <div class="date-wrapper">26</div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="date-wrapper">27</div>
+                                </td>
+                                <td>
+                                    <div class="date-wrapper">28</div>
+                                </td>
+                                <td>
+                                    <div class="date-wrapper">29</div>
+                                </td>
+                                <td>
+                                    <div class="date-wrapper">30</div>
+                                </td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. Gift Section -->
+        <section id="gift" class="section gift-section" style="background-color: var(--white); text-align: center;">
+            <div class="container">
+                <div class="section-heading reveal fade-up">
+                    <h2>Gửi Lời Chúc & Quà Cưới</h2>
+                    <p>Nếu bạn muốn gửi tặng một món quà ý nghĩa, xin cảm ơn sự chân thành của bạn.</p>
+                </div>
+
+                <div class="gift-button-container reveal fade-up">
+                    <button id="giftBtn" class="primary-btn animate-wiggle animate-wobble">👉 Gửi Quà Cưới
+                        👈</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. RSVP Section -->
+        <section id="rsvp" class="section rsvp-section"
+            style="background-color: var(--secondary-color); text-align: center;">
+            <div class="container">
+                <div class="section-heading reveal fade-up">
+                    <h2>Xác Nhận Tham Dự</h2>
+                    <p>Sự hiện diện của bạn là món quà lớn nhất cho chúng mình.</p>
+                </div>
+
+                <div class="rsvp-content reveal reveal-scale-in"
+                    style="max-width: 600px; margin: 0 auto; background: white; padding: 50px; border-radius: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.05);">
+                    <form id="rsvp-form">
+                        <div style="margin-bottom: 20px; text-align: left;">
+                            <label style="display: block; margin-bottom: 8px;">Họ và Tên</label>
+                            <input type="text" placeholder="Nhập tên của bạn"
+                                style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px;">
+                        </div>
+                        <div style="margin-bottom: 30px; text-align: left;">
+                            <label style="display: block; margin-bottom: 8px;">Bạn đi cùng ai?</label>
+                            <select style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px;">
+                                <option>Đi một mình</option>
+                                <option>Đi cùng gia đình</option>
+                                <option>Đi cùng bạn đời</option>
+                            </select>
+                        </div>
+                        <button type="submit"
+                            style="width: 100%; padding: 15px; background: var(--primary-color); color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; transition: background 0.3s;">Gửi
+                            Lời Chúc</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+        <!-- 9. Album of Love Slideshow Section -->
+        <section id="album-of-love" class="section album-section" style="background-color: var(--white);">
+            <div class="container">
+                <div class="album-header-container reveal fade-down">
+                    <div class="album-title-main">ALBUM</div>
+                    <div class="album-title-sub">of</div>
+                    <div class="album-title-main" style="margin-left: 100px;">LOVE</div>
+                </div>
+
+                <div class="slideshow-container reveal zoom-in">
+                    <div class="slideshow-inner">
+                        <div class="slide active">
+                            <img src="assets/images/album-1.jpg" alt="Slide 1">
+                        </div>
+                        <div class="slide">
+                            <img src="assets/images/album-2.jpg" alt="Slide 2">
+                        </div>
+                        <div class="slide">
+                            <img src="assets/images/hero-bg.jpg" alt="Slide 3">
+                        </div>
+                        <div class="slide">
+                            <img src="assets/images/bride.jpg" alt="Slide 4">
+                        </div>
+
+                        <!-- Fullscreen Icon -->
+                        <div class="fullscreen-toggle"><i class="fas fa-expand"></i></div>
+
+                        <!-- Navigation Arrows -->
+                        <button class="nav-btn prev-btn"><i class="fas fa-chevron-left"></i></button>
+                        <button class="nav-btn next-btn"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+
+                    <!-- Thumbnails Row -->
+                    <div class="thumbnails-container">
+                        <div class="thumb active" data-index="0">
+                            <img src="assets/images/album-1.jpg" alt="Thumb 1">
+                        </div>
+                        <div class="thumb" data-index="1">
+                            <img src="assets/images/album-2.jpg" alt="Thumb 2">
+                        </div>
+                        <div class="thumb" data-index="2">
+                            <img src="assets/images/hero-bg.jpg" alt="Thumb 3">
+                        </div>
+                        <div class="thumb" data-index="3">
+                            <img src="assets/images/bride.jpg" alt="Thumb 4">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- QR Modal for Gifts -->
+    <div id="qrModal" class="qr-modal">
+        <div class="qr-card">
+            <button id="qrClose" class="qr-close">&times;</button>
+            <h3 style="color: var(--primary-color);">Quà Cưới Juliet</h3>
+            <p style="margin-top: 10px;">Ngân hàng Techcombank</p>
+            <p>STK: 1903xxx xxx xxxx</p>
+            <div class="qr-img"
+                style="display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                <svg width="150" height="150" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"
+                    style="color: #ccc;">
+                    <path
+                        d="M3 3h4v4H3zM17 3h4v4h-4zM3 17h4v4H3zM14 14h2M14 17h2M17 14h2M17 17h2M10 10h4M10 14h2M10 17h2M14 10h2M17 10h2" />
+                </svg>
+                <p style="font-size: 0.8rem; color: #999;">[Mã QR Mockup]</p>
+            </div>
+            <p style="font-size: 0.9rem; color: var(--text-light);">Cảm ơn tấm lòng của bạn!</p>
+        </div>
+    </div>
+
+    <script src="assets/js/script.js"></script>
+</body>
+
+</html>
